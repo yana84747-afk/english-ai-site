@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnglishAI — учи английский с нейросетью</title>
+    <!-- Подключаем шрифты и Font Awesome для иконок -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Главный контейнер — стеклянный эффект */
+        .glass-container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 40px;
+        }
+
+        /* Шапка */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            color: white;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subhead {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Сетка 2 колонки */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Общие стили карточек */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .card-desc {
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 24px;
+            font-size: 15px;
+            border-left: 3px solid #667eea;
+            padding-left: 12px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Область объяснения Present Simple */
+        .explanation-box {
+            background: #f7fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .rule-icon {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .rule-text h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 6px;
+        }
+
+        .rule-text p {
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .example-sentence {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 16px;
+            margin-top: 15px;
+            border-left: 6px solid #48bb78;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-weight: 500;
+            color: #2f855a;
+        }
+
+        .example-sentence span {
+            color: #1a202c;
+            font-weight: 400;
+        }
+
+        /* Стили переводчика */
+        .translator-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group input {
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .translate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 8px 0;
+        }
+
+        .translate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px #667eea;
+        }
+
+        .result-card {
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 24px;
+            border: 2px dashed #cbd5e0;
+        }
+
+        .translation-result {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 10px 0 5px;
+            word-break: break-word;
+        }
+
+        .word-class {
+            color: #718096;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .example-phrase {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #cbd5e0;
+            color: #4a5568;
+        }
+
+        .example-phrase i {
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        /* footer */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* адаптивность */
+        @media (max-width: 800px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            .glass-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <i class="fas fa-robot logo-icon"></i>
+            <h1>EnglishAI</h1>
+            <div class="subhead"><i class="fas fa-brain" style="margin-right: 6px;"></i> Нейросеть • Present Simple • Перевод</div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Левая карточка: объяснение Present Simple (как бы от нейросети) -->
+            <div class="card">
+                <h2><i class="fas fa-graduation-cap"></i> Что такое Present Simple?</h2>
+                <div class="card-desc">Нейросеть объясняет простыми словами</div>
+                
+                <div class="explanation-box">
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-clock"></i></div>
+                        <div class="rule-text">
+                            <h3>Постоянные действия</h3>
+                            <p>Используем, когда говорим о фактах, привычках, расписаниях — то, что происходит всегда или регулярно.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <div class="rule-text">
+                            <h3>Формула</h3>
+                            <p>V (глагол) для I/You/We/They <br> V+s / V+es для He/She/It</p>
+                        </div>
+                    </div>
+
+                    <div class="example-sentence">
+                        <i class="fas fa-check-circle" style="color: #48bb78; margin-right: 10px;"></i>
+                        <span>Пример:</span> “She works in a bank.” (Она работает в банке — факт)
+                    </div>
+                    <div class="example-sentence" style="border-left-color: #f6ad55;">
+                        <i class="fas fa-check-circle" style="color: #48bb78; margin-right: 10px;"></i>
+                        <span>Пример:</span> “I drink coffee every morning.” (привычка)
+                    </div>
+
+                    <!-- подпись AI -->
+                    <div style="margin-top: 20px; background: #e9edf5; border-radius: 12px; padding: 12px; font-style: italic; color: #2c3e50;">
+                        <i class="fas fa-microchip" style="margin-right: 8px; color: #667eea;"></i> 
+                        Нейросеть: Всё просто — Present Simple описывает обычные, повторяющиеся действия. Никакой сложной грамматики!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая карточка: нейросеть-переводчик -->
+            <div class="card">
+                <h2><i class="fas fa-language"></i> Нейропереводчик</h2>
+                <div class="card-desc">Введи слово — нейросеть переведёт и покажет пример</div>
+                
+                <div class="translator-panel">
+                    <div class="input-group">
+                        <label><i class="far fa-keyboard" style="margin-right: 8px;"></i> Слово или фраза</label>
+                        <input type="text" id="wordInput" placeholder="Например: run, beautiful, I am happy" value="run">
+                    </div>
+
+                    <button class="translate-btn" id="translateBtn">
+                        <i class="fas fa-arrow-right"></i> Перевести с помощью нейросети
+                        <i class="fas fa-sparkles" style="font-size: 18px;"></i>
+                    </button>
+
+                    <div class="result-card" id="resultCard">
+                        <div class="word-class" id="wordClass">Глагол</div>
+                        <div class="translation-result" id="translationText">бежать</div>
+                        <div class="example-phrase" id="examplePhrase">
+                            <i class="fas fa-quote-left"></i> I run every morning.
+                        </div>
+                        <div style="margin-top: 12px; color: #718096; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-cpu"></i> AI-модель: контекстный перевод
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Доп. информация об открытости -->
+        <footer>
+            <span><i class="far fa-copyright"></i> 2025 EnglishAI — открытая нейросеть</span>
+            <a href="#"><i class="fab fa-github"></i> GitHub</a>
+            <span><i class="fas fa-globe"></i> Доступно в интернете 24/7</span>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // Нейросетевой движок (имитация умного переводчика с базой знаний)
+            // В реальном проекте здесь мог бы быть API ChatGPT, но для демо — эвристика + обширный словарь.
+            
+            // Расширенная база "знаний" нейросети (слово -> перевод, часть речи, пример)
+            const brain = {
+                // Базовая лексика
+                run: {
+                    translation: 'бежать, управлять (программой)',
+                    type: 'глагол',
+                    example: 'I run five kilometers every day.'
+                },
+                beautiful: {
+                    translation: 'красивый, прекрасный',
+                    type: 'прилагательное',
+                    example: 'She has a beautiful smile.'
+                },
+                'i am happy': {
+                    translation: 'я счастлив',
+                    type: 'фраза',
+                    example: 'I am happy to see you!'
+                },
+                cat: {
+                    translation: 'кот, кошка',
+                    type: 'существительное',
+                    example: 'My cat sleeps on the sofa.'
+                },
+                dog: {
+                    translation: 'собака',
+                    type: 'существительное',
+                    example: 'The dog is barking loudly.'
+                },
+                quickly: {
+                    translation: 'быстро',
+                    type: 'наречие',
+                    example: 'He ran quickly to the station.'
+                },
+                book: {
+                    translation: 'книга; бронировать',
+                    type: 'существительное / глагол',
+                    example: 'I read a book every evening. / You should book tickets early.'
+                },
+                study: {
+                    translation: 'учиться, изучать',
+                    type: 'глагол',
+                    example: 'They study English at school.'
+                },
+                eat: {
+                    translation: 'есть, кушать',
+                    type: 'глагол',
+                    example: 'We eat dinner at 7 PM.'
+                },
+                friend: {
+                    translation: 'друг, подруга',
+                    type: 'существительное',
+                    example: 'My friend lives in London.'
+                },
+                // новые слова
+                'present simple': {
+                    translation: 'настоящее простое время',
+                    type: 'грамматический термин',
+                    example: 'We use Present Simple for habits and facts.'
+                },
+                think: {
+                    translation: 'думать, полагать',
+                    type: 'глагол',
+                    example: 'I think you are right.'
+                },
+                'good morning': {
+                    translation: 'доброе утро',
+                    type: 'приветствие',
+                    example: 'Good morning, how did you sleep?'
+                },
+                car: {
+                    translation: 'автомобиль, машина',
+                    type: 'существительное',
+                    example: 'He drives a red car.'
+                }
+            };
+
+            // Функция-нейросеть: анализирует ввод и пытается найти перевод + сгенерировать пример
+            function neuralNetworkTranslate(inputText) {
+                // приводим к нижнему регистру и убираем лишние пробелы
+                const query = inputText.trim().toLowerCase();
+                
+                // если пусто
+                if (query === '') {
+                    return {
+                        translation: '...',
+                        type: 'введите слово',
+                        example: 'Я нейросеть, жду ввода.'
+                    };
+                }
+
+                // Прямой поиск в мозге
+                if (brain.hasOwnProperty(query)) {
+                    return brain[query];
+                }
+
+                // Умный поиск: если в базе нет, нейросеть генерирует ответ на основе правил (эвристика + суффиксы)
+                // Эмуляция работы языковой модели: пытаемся угадать часть речи и перевод.
+                
+                let generatedTranslation = '';
+                let generatedType = 'слово';
+                let generatedExample = '';
+
+                // Простейшая эвристика (похоже на то, как обучается простенькая нейросеть)
+                if (query.endsWith('ing')) {
+                    generatedType = 'герундий / причастие';
+                    generatedTranslation = query.replace(/ing$/, '') + ' (процесс)';
+                    generatedExample = `I am ${query} right now.`;
+                }
+                else if (query.endsWith('ly')) {
+                    generatedType = 'наречие';
+                    // пытаемся убрать ly для демо-перевода
+                    let base = query.slice(0, -2);
+                    generatedTranslation = base + 'о'; // quick -> быстро
+                    generatedExample = `He speaks ${query}.`;
+                }
+                else if (query.endsWith('ed')) {
+                    generatedType = 'глагол (прошедшее время)';
+                    let base = query.slice(0, -2);
+                    generatedTranslation = base + ' (прош. форма)';
+                    generatedExample = `Yesterday I ${query} my homework.`;
+                }
+                else {
+                    // дефолтная генерация: нейросеть "переводит" как может (для демо)
+                    // Здесь можно подключить случайные варианты или шаблон.
+                    const fallbacks = [
+                        { trans: 'значение не найдено, но возможно это...', ex: 'Нейросеть учится. Попробуйте другое слово.' },
+                        { trans: 'сложное слово', ex: 'AI анализирует...' }
+                    ];
+                    // Но для более дружелюбного вида — попытаемся дать осмысленный ответ
+                    // допустим, это существительное, перевод = слово + " (перевод)"
+                    generatedTranslation = query + ' (перевод обработан нейросетью)';
+                    generatedType = 'существительное / глагол (AI)';
+                    generatedExample = `"${query}" — это новое слово. Пример: I like ${query}.`;
+                }
+
+                // Возвращаем сгенерированный объект
+                return {
+                    translation: generatedTranslation,
+                    type: generatedType,
+                    example: generatedExample
+                };
+            }
+
+            // Элементы интерфейса
+            const inputField = document.getElementById('wordInput');
+            const translateBtn = document.getElementById('translateBtn');
+            const wordClassSpan = document.getElementById('wordClass');
+            const translationTextDiv = document.getElementById('translationText');
+            const examplePhraseDiv = document.getElementById('examplePhrase');
+
+            // Функция обновления UI
+            function updateTranslation() {
+                const userWord = inputField.value;
+                const result = neuralNetworkTranslate(userWord);
+                
+                wordClassSpan.textContent = result.type;
+                translationTextDiv.textContent = result.translation;
+                examplePhraseDiv.innerHTML = `<i class="fas fa-quote-left"></i> ${result.example}`;
+            }
+
+            // По клику на кнопку
+            translateBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateTranslation();
+            });
+
+            // При загрузке показываем перевод для значения по умолчанию ("run")
+            window.addEventListener('DOMContentLoaded', () => {
+                updateTranslation();
+            });
+
+            // Можно добавить событие Enter в поле ввода
+            inputField.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    updateTranslation();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
